@@ -1,0 +1,74 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >-
+      Raw VCT CSVs landed as Parquet by `vct ingest`. All business columns are text exactly
+      as scraped. Lineage columns: _season, _source_file, _source_row_number,
+      _schema_version, _batch_id, _ingested_at.
+    meta:
+      external_location: "read_parquet('{{ env_var('VCT_LAKE_DIR', '../lake') }}/bronze/{name}/**/*.parquet', union_by_name = true)"
+    # Freshness is checked on the core tables only: optional tables (for example the
+    # 2023-only missing_all_agents_records) may legitimately have no files at all.
+    tables:
+      - name: tournaments_stages_match_types_ids
+        description: Tournament, stage and match-type ID registry.
+      - name: tournaments_stages_matches_games_ids
+        description: Match and game ID registry; the authority for game_id.
+      - name: players_ids
+        description: Player handle to vlr.gg player ID, per season.
+      - name: teams_ids
+        description: Team name to vlr.gg team ID, per season.
+      - name: team_mapping
+        description: Team abbreviation to full name, per season.
+      - name: scores
+        description: Series results.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 30, period: day}
+      - name: maps_scores
+        description: Per-map round scores with attack, defense and overtime splits.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 30, period: day}
+      - name: draft_phase
+        description: Pick and ban actions; source row order is the draft order.
+      - name: overview
+        description: Player scoreboards per map and side, plus 'All Maps' rollups.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 30, period: day}
+      - name: eco_rounds
+        description: Team loadout and buy type per round.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 30, period: day}
+      - name: win_loss_methods_round_number
+        description: Round win and loss method per team.
+      - name: rounds_kills
+        description: Multi-kill and clutch highlights per round (not a full kill feed).
+      - name: teams_picked_agents
+        description: Team compositions. v2 (2023+) is per game; v1 is aggregated.
+      - name: players_stats
+        description: vlr.gg's pre-aggregated player stats, used for reconciliation.
+      - name: maps_played
+      - name: kills
+      - name: kills_stats
+      - name: eco_stats
+      - name: win_loss_methods_count
+      - name: player_loadouts
+      - name: agents_pick_rates
+      - name: maps_stats
+      - name: missing_all_agents_records
+      - name: ref_all_teams_mapping
+        description: Cross-season team abbreviations.
+        meta:
+          external_location: "read_parquet('{{ env_var('VCT_LAKE_DIR', '../lake') }}/bronze/ref_all_teams_mapping/data.parquet')"

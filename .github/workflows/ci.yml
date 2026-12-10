@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: lint + tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev,streaming]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: unit tests
+        run: pytest -m "not integration"
+      - name: integration tests (synthetic fixtures and the real-data sample)
+        run: pytest -m integration
+
+  pipeline:
+    name: full pipeline on the real-data sample
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      VCT_RAW_DIR: ${{ github.workspace }}/data/sample
+      VCT_LAKE_DIR: ${{ github.workspace }}/lake
+      VCT_REPORTS_DIR: ${{ github.workspace }}/reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - run: vct run
+      - run: vct docs
+      - name: data quality report in the job summary
+        if: always()
+        run: cat reports/dq_report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dq-report-and-dbt-docs
+          path: |
+            reports/
+            lake/_dbt/docs/index.html
+            lake/_dbt/docs/manifest.json
+            lake/_dbt/docs/catalog.json
+
+  airflow:
+    name: Airflow DAG import test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: install Airflow 3.4 with its constraints, then the project
+        run: |
+          pip install "apache-airflow==3.4.0" \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.12.txt"
+          pip install -e ".[dev]"
+      - run: pytest tests/dags
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -f docker/Dockerfile -t vct-data-platform:ci .
+      - run: docker build -f docker/airflow.Dockerfile -t vct-airflow:ci .

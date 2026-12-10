@@ -1,0 +1,68 @@
+name: vct
+version: "0.1.0"
+config-version: 2
+profile: vct
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false
+  partial_parse: true
+
+vars:
+  # Seasons whose eco_rounds use the legacy (2021-2022) buy-type labels.
+  legacy_economy_last_season: 2022
+  # Minimum maps for a player to appear in season leaderboards.
+  leaderboard_min_games: 10
+  # Reviewed corrections for entity names the source gets wrong. Each entry needs evidence,
+  # and is applied in staging to every team column (not to the ID registries).
+  # Rows affected are counted in monitoring.mon_entity_corrections.
+  team_name_corrections:
+    - source_name: "Mega Minors"
+      corrected_name: "NRG"
+      min_season: 2023
+      max_season: 9999
+      evidence: >-
+        From 2023 the scraper writes NRG (vlr team 1034) as 'Mega Minors' in every team column,
+        while match names and result text say 'NRG'. Mega Minors is a different team (vlr 3788)
+        that appears only in 2021; teams_ids has no 'Mega Minors' after 2021, and 'NRG' never
+        appears in a team column after 2022. Found by the is_winner_consistent test on fct_matches.
+
+models:
+  vct:
+    staging:
+      +schema: staging
+      +materialized: view
+      +docs:
+        node_color: "#8c8c8c"
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      core:
+        +schema: core
+        +materialized: table
+        +docs:
+          node_color: "#d13639"
+      analytics:
+        +schema: analytics
+        +materialized: table
+        +docs:
+          node_color: "#1f6feb"
+    monitoring:
+      +schema: monitoring
+      +materialized: table
+
+seeds:
+  vct:
+    +schema: reference
+
+data_tests:
+  vct:
+    +store_failures: true
+    +schema: dq_audit

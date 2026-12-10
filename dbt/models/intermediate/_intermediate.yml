@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_match_registry
+    description: One row per (match_id, natural key); ambiguous natural keys are flagged and excluded from facts.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [match_id, match_nk]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: int_game_registry
+    description: One row per game_id with its natural key; ambiguous natural keys are flagged.
+    columns:
+      - name: game_id
+        data_tests:
+          - unique:
+              config: {meta: {dq_dimension: uniqueness}}
+          - not_null:
+              config: {meta: {dq_dimension: completeness}}
+
+  - name: int_player_lookup
+    description: (season, handle) to player_id. Ambiguous handles are left unresolved instead of guessed.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, player_name_key]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: int_team_lookup
+    description: (season, team name) to team_id, falling back to other seasons when unambiguous.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, team_name_key]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: int_round_results
+    description: One row per (game, round) with the winner, end reason, and the side the end reason reveals.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [game_id, round_number]}
+          config: {meta: {dq_dimension: uniqueness}}
+      - min_fraction_true:
+          name: int_round_results_one_winner_per_round
+          arguments: {expression: is_well_formed, min_fraction: 0.99, group_by: season}
+          config:
+            severity: warn
+            meta: {dq_dimension: consistency}
+          description: At least 99% of rounds have exactly one winner and one loser.
+
+  - name: int_team_starting_sides
+    description: Inferred starting side per team per game (majority vote of side-revealing round outcomes).
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [game_id, team_name_key]}
+          config: {meta: {dq_dimension: uniqueness}}
+      - min_fraction_true:
+          name: int_team_starting_sides_votes_unanimous
+          arguments: {expression: "side_vote_agreement = 1", min_fraction: 0.99}
+          config:
+            severity: warn
+            meta: {dq_dimension: consistency}
+          description: Votes within a game should be unanimous; disagreement means contradictory round data.
+
+  - name: int_team_game_side_wins
+    description: Regulation rounds won on attack and on defense per team per game, from inferred sides.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [game_id, team_name_key]}
+          config: {meta: {dq_dimension: uniqueness}}

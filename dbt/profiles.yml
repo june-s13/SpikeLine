@@ -1,0 +1,13 @@
+vct:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('VCT_WAREHOUSE_PATH', '../lake/warehouse/vct.duckdb') }}"
+      threads: 4
+      settings:
+        preserve_insertion_order: false
+    ci:
+      type: duckdb
+      path: "{{ env_var('VCT_WAREHOUSE_PATH', '../lake/warehouse/vct_ci.duckdb') }}"
+      threads: 2

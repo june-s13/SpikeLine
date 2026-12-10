@@ -1,0 +1,71 @@
+version: 2
+
+# Analytics marts: aggregated, dashboard-ready tables answering "competitive game health"
+# questions. Each keeps numerators and denominators so rates can be re-aggregated correctly.
+
+models:
+  - name: mart_map_side_balance
+    description: >-
+      Attack round-win rate per season, event tier and map, from validated inferred sides.
+      attack_round_win_rate_reported shows what the source's unreliable split would have said.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, event_tier, map_name]}
+          config: {meta: {dq_dimension: uniqueness}}
+    columns:
+      - name: attack_round_win_rate
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: mart_agent_meta
+    description: Agent pick and win rates per season and map (2023+). Re-aggregate as sum(picks) / sum(team_games).
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, map_name, agent_name]}
+          config: {meta: {dq_dimension: uniqueness}}
+    columns:
+      - name: pick_rate
+        description: Share of team-games on this map and season that played the agent.
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: mart_meta_diversity
+    description: >-
+      Meta health per tournament: effective number of agents (exp of Shannon entropy over pick
+      shares), distinct compositions, and the share of the most common composition.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, tournament_id]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: mart_economy_matchups
+    description: Round win rate by own buy type versus opponent buy type.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, buy_type_taxonomy, event_tier, buy_type, opponent_buy_type]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: mart_pick_advantage
+    description: How often the team that picked a map wins it, per season, tier and map.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, event_tier, map_name]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: mart_player_season_stats
+    description: >-
+      Season stats for players with a resolved player_id and at least var(leaderboard_min_games)
+      games. Rate stats are round-weighted.
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [season, player_id]}
+          config: {meta: {dq_dimension: uniqueness}}
+    columns:
+      - name: clutches_won
+        description: Distinct rounds in which the player won a 1vX clutch.
+      - name: rating_rank
+        description: Rank by round-weighted rating within the season.

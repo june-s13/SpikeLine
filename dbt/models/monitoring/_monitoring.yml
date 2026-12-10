@@ -1,0 +1,83 @@
+version: 2
+
+# Monitoring models turn data quality into tables that can be charted and alerted on.
+# The tests below are the pipeline's data quality SLOs: error severity blocks publishing,
+# warn severity is reported in the DQ report and dashboard.
+
+models:
+  - name: mon_key_resolution
+    description: Share of source rows that survive entity resolution into the facts, per season and check.
+    data_tests:
+      - expression_is_true:
+          name: slo_games_with_scores_resolved
+          arguments:
+            expression: "rate >= 0.99"
+            where: "check_name = 'games_with_scores_resolved'"
+          config: {meta: {dq_dimension: completeness}}
+          description: At least 99% of scored maps resolve to a game_id.
+      - expression_is_true:
+          name: slo_matches_resolved
+          arguments:
+            expression: "rate >= 0.98"
+            where: "check_name = 'matches_resolved'"
+          config: {meta: {dq_dimension: completeness}}
+          description: At least 98% of series resolve to a match_id.
+      - expression_is_true:
+          name: slo_player_rows_with_player_id
+          arguments:
+            expression: "rate >= 0.90"
+            where: "check_name = 'player_rows_with_player_id'"
+          config: {meta: {dq_dimension: completeness}}
+          description: At least 90% of player rows resolve to a player_id (ambiguous handles excluded).
+      - expression_is_true:
+          name: slo_team_rounds_with_inferred_side
+          arguments:
+            expression: "rate >= 0.98"
+            where: "check_name = 'team_rounds_with_inferred_side'"
+          config:
+            severity: warn
+            meta: {dq_dimension: completeness}
+
+  - name: mon_side_validation
+    description: Side attribution validated against ground truth (player_loadouts) and the source's split.
+    data_tests:
+      - expression_is_true:
+          name: slo_side_inference_accuracy
+          arguments:
+            expression: "agreement_rate >= 0.99"
+            where: "check_name = 'inference_vs_ground_truth'"
+          config: {meta: {dq_dimension: accuracy}}
+          description: Inferred sides agree with recorded player sides for at least 99% of team-rounds.
+
+  - name: mon_series_rollup_reconciliation
+    description: Per-map kills summed per series versus the source's 'All Maps' rollup.
+    data_tests:
+      - min_fraction_true:
+          name: slo_series_rollup_reconciles
+          arguments: {expression: is_match, min_fraction: 0.99, group_by: season}
+          config: {meta: {dq_dimension: consistency}}
+
+  - name: mon_player_totals_reconciliation
+    description: Our player kill and death totals versus vlr.gg's published aggregates.
+    data_tests:
+      - min_fraction_true:
+          name: slo_player_totals_match_vlr
+          arguments: {expression: is_match, min_fraction: 0.98, group_by: season}
+          config: {meta: {dq_dimension: accuracy}}
+          description: At least 98% of player totals per scope match vlr.gg exactly.
+
+  - name: mon_map_balance_reconciliation
+    description: Inferred attack win rate per tournament and map versus the scraper's published rate.
+    data_tests:
+      - min_fraction_true:
+          name: slo_map_balance_matches_source
+          arguments: {expression: is_match, min_fraction: 0.95, group_by: season, where: "season >= 2023"}
+          config:
+            severity: warn
+            meta: {dq_dimension: accuracy}
+
+  - name: mon_completeness
+    description: NULL rates of important measures per model, column and season.
+
+  - name: mon_entity_corrections
+    description: Rows affected by each reviewed entity-name correction.

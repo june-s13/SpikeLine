@@ -1,0 +1,31 @@
+# data and generated output (never commit the raw dataset; its license is unstated)
+lake/
+reports/
+fixtures_raw/
+*.duckdb
+*.duckdb.wal
+# the full Kaggle download lives next to the project, never inside it;
+# data/sample/ (credited, small) is committed
+/vct_20*/
+/all_ids/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# local config and editors
+.env
+.idea/
+.vscode/
+.DS_Store

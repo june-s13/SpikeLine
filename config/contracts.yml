@@ -1,0 +1,240 @@
+# Source data contracts for the VCT Kaggle export.
+#
+# Every raw CSV must match exactly one schema version listed for its table, or ingestion
+# fails that file and records a contract violation. This is deliberate: when the upstream
+# scraper changes shape (it already has, in 2023), the change has to be reviewed and added
+# here instead of drifting silently into the warehouse.
+#
+# Column names are recorded exactly as they appear in the source header. Bronze Parquet
+# stores them in snake_case (see vct_pipeline.contracts.to_snake).
+
+dialect:
+  delimiter: ","
+  quote_char: '"'
+  encoding: utf-8
+  # Keep false: no source value contains an embedded newline, and true disables
+  # pyarrow's parallel block parsing.
+  newlines_in_values: false
+  # Rows whose column count does not match the header go to quarantine. A file fails
+  # if more than this fraction of its rows are rejected.
+  max_rejected_row_fraction: 0.001
+
+season_tables:
+  # ---------------------------------------------------------------- id registries
+  tournaments_stages_match_types_ids:
+    path: ids/tournaments_stages_match_types_ids.csv
+    description: Registry of tournament, stage and match-type IDs.
+    versions:
+      v1: [Tournament, Tournament ID, Stage, Stage ID, Match Type, Match Type ID]
+
+  tournaments_stages_matches_games_ids:
+    path: ids/tournaments_stages_matches_games_ids.csv
+    description: Registry of match and game (map) IDs. Primary source of game_id.
+    versions:
+      v1: [Tournament, Tournament ID, Stage, Stage ID, Match Type, Match Name, Match ID, Map, Game ID]
+
+  players_ids:
+    path: ids/players_ids.csv
+    description: Player handle to vlr.gg player ID for the season.
+    versions:
+      v1: [Player, Player ID]
+
+  teams_ids:
+    path: ids/teams_ids.csv
+    description: Team name to vlr.gg team ID for the season.
+    versions:
+      v1: [Team, Team ID]
+
+  team_mapping:
+    path: matches/team_mapping.csv
+    description: Team abbreviation to full team name.
+    versions:
+      v1: [Abbreviated, Full Name]
+
+  # ---------------------------------------------------------------- match results
+  scores:
+    path: matches/scores.csv
+    description: One row per series (match) with the maps won by each team.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Team A, Team B, Team A Score, Team B Score, Match Result]
+
+  maps_played:
+    path: matches/maps_played.csv
+    description: Maps played in each series.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map]
+
+  maps_scores:
+    path: matches/maps_scores.csv
+    description: Round score per map, split into attack, defense and overtime rounds.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Team A, Team A Score, Team A Attacker Score,
+           Team A Defender Score, Team A Overtime Score, Team B, Team B Score, Team B Attacker Score,
+           Team B Defender Score, Team B Overtime Score, Duration]
+
+  draft_phase:
+    path: matches/draft_phase.csv
+    description: Map pick and ban actions in source order. Row order is the draft sequence.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Team, Action, Map]
+
+  # ---------------------------------------------------------------- player performance
+  overview:
+    path: matches/overview.csv
+    description: >-
+      Player scoreboard per map and side ('both', 'attack', 'defend'). Map = 'All Maps'
+      rows are series-level rollups.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Player, Team, Agents, Rating,
+           Average Combat Score, Kills, Deaths, Assists, Kills - Deaths (KD),
+           "Kill, Assist, Trade, Survive %", Average Damage Per Round, Headshot %, First Kills,
+           First Deaths, Kills - Deaths (FKD), Side]
+
+  kills:
+    path: matches/kills.csv
+    description: Head-to-head kill matrix (player vs enemy) per map. Kill Type is All, First or Op.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Player Team, Player, Enemy Team, Enemy,
+           Player Kills, Enemy Kills, Difference, Kill Type]
+
+  kills_stats:
+    path: matches/kills_stats.csv
+    description: Multi-kill, clutch and economy counts per player per map.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Team, Player, Agents, 2k, 3k, 4k, 5k,
+           1v1, 1v2, 1v3, 1v4, 1v5, Econ, Spike Plants, Spike Defuses]
+
+  rounds_kills:
+    path: matches/rounds_kills.csv
+    description: >-
+      Multi-kill and clutch highlights per round. Not a complete kill feed: single kills are
+      absent and a clutch's kills appear twice (e.g. once as '3k' and once as '1v3').
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Round Number, Eliminator Team, Eliminator,
+           Eliminator Agent, Eliminated Team, Eliminated, Eliminated Agent, Kill Type]
+
+  # ---------------------------------------------------------------- rounds and economy
+  eco_rounds:
+    path: matches/eco_rounds.csv
+    description: >-
+      Team loadout and buy type per round. Loadout values exist only from 2023; buy-type
+      labels and thresholds changed between 2022 and 2023.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Round Number, Team, Loadout Value,
+           Remaining Credits, Type, Outcome]
+
+  eco_stats:
+    path: matches/eco_stats.csv
+    description: Buy-type rounds initiated and won per team per map.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Team, Type, Initiated, Won]
+
+  win_loss_methods_round_number:
+    path: matches/win_loss_methods_round_number.csv
+    description: How each round was won or lost (elimination, spike, time).
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Round Number, Team, Method, Outcome]
+
+  win_loss_methods_count:
+    path: matches/win_loss_methods_count.csv
+    description: Count of round outcomes by method per team per map.
+    versions:
+      v1: [Tournament, Stage, Match Type, Match Name, Map, Team, Elimination, Detonated, Defused,
+           Time Expiry (No Plant), Eliminated, Defused Failed, Detonation Denied,
+           Time Expiry (Failed to Plant)]
+
+  player_loadouts:
+    path: matches/player_loadouts.csv
+    required: false          # introduced in 2023
+    description: Per-player weapon, armor and credits per round (2023 onward).
+    versions:
+      v1: [Tournament, Stage, Match Type, Match, Map, Round, Team, Player, Side, Agent,
+           Credits Spent, Credits Remaining, Armor, Weapon]
+
+  # ---------------------------------------------------------------- agents and aggregates
+  agents_pick_rates:
+    path: agents/agents_pick_rates.csv
+    description: Agent pick rate per tournament, stage, match type and map.
+    versions:
+      v1: [Tournament, Stage, Match Type, Map, Agent, Pick Rate]
+      v2: [Tournament, Stage, Match Type, Map, Agent, Pick Rate, Aggregation Level]
+
+  maps_stats:
+    path: agents/maps_stats.csv
+    description: Maps played and attack/defense win percentages per aggregation level.
+    versions:
+      v1: [Tournament, Stage, Match Type, Map, Total Maps Played, Attacker Side Win Percentage,
+           Defender Side Win Percentage]
+      v2: [Tournament, Stage, Match Type, Map, Total Maps Played, Attacker Side Win Percentage,
+           Defender Side Win Percentage, Aggregation Level]
+
+  teams_picked_agents:
+    path: agents/teams_picked_agents.csv
+    description: >-
+      v1 (2021-2022) is aggregated per team, map and agent. v2 (2023+) is one row per
+      team per game with the five agents played. These are different grains.
+    versions:
+      v1: [Tournament, Stage, Match Type, Map, Team, Agent, Total Wins By Map, Total Loss By Map,
+           Total Maps Played]
+      v2: [Tournament, Stage, Match Type, Map, Game ID, Team, Opponent, Result, Agent 1, Agent 2,
+           Agent 3, Agent 4, Agent 5]
+
+  players_stats:
+    path: players_stats/players_stats.csv
+    description: >-
+      vlr.gg's pre-aggregated player stats per tournament, stage and match type. Used to
+      reconcile our own aggregates (an accuracy check), not as a source of truth.
+    versions:
+      v1: [Tournament, Stage, Match Type, Player, Teams, Agents, Rounds Played, Rating,
+           Average Combat Score, "Kills:Deaths", "Kill, Assist, Trade, Survive %",
+           Average Damage Per Round, Kills Per Round, Assists Per Round, First Kills Per Round,
+           First Deaths Per Round, Headshot %, Clutch Success %, Clutches (won/played),
+           Maximum Kills in a Single Map, Kills, Deaths, Assists, First Kills, First Deaths]
+      v2: [Tournament, Stage, Match Type, Player, Teams, Agent, Map, Agent Pick Rate %, Rounds Played,
+           Rating, Average Combat Score, "Kills:Deaths", "Kill, Assist, Trade, Survive %",
+           Average Damage Per Round, Kills Per Round, Assists Per Round, "First Kills: First Deaths",
+           First Kills Per Round, First Deaths Per Round, Headshot %, Clutch Success %,
+           Clutches (won/played), Maximum Kills in a Single Map, Kills, Deaths, Assists,
+           First Kills, First Deaths]
+      v3: [Tournament, Stage, Match Type, Player, Teams, Agent, Map, Side, Maps Played,
+           Agent Pick Rate %, Rounds Played, Rating, Average Combat Score, "Kills:Deaths",
+           "Kill, Assist, Trade, Survive %", Average Damage Per Round, Kills Per Round,
+           Assists Per Round, "First Kills: First Deaths", First Kills Per Round,
+           First Deaths Per Round, Headshot %, Clutch Success %, Clutches (won/played),
+           Maximum Kills in a Single Map, Kills, Deaths, Assists, First Kills, First Deaths]
+
+  missing_all_agents_records:
+    path: players_stats/missing_all_agents_records.csv
+    required: false          # 2023 only: the scraper's own list of incomplete rollups
+    description: Player rollups missing an 'All Agents' row (2023 only).
+    versions:
+      v1: [Tournament, Stage, Match Type, Player, Teams, Map, Agent]
+
+# Cross-season registries in the all_ids/ folder. Stored without season partitions.
+reference_tables:
+  ref_all_matches_games_ids:
+    path: all_matches_games_ids.csv
+    description: All match and game IDs across seasons.
+    versions:
+      v1: [Tournament, Tournament ID, Stage, Stage ID, Match Type, Match Type ID, Match Name,
+           Match ID, Map, Game ID, Year]
+  ref_all_players_ids:
+    path: all_players_ids.csv
+    description: All player IDs across seasons.
+    versions:
+      v1: [Player, Player ID]
+  ref_all_teams_ids:
+    path: all_teams_ids.csv
+    description: All team IDs across seasons.
+    versions:
+      v1: [Team, Team ID]
+  ref_all_teams_mapping:
+    path: all_teams_mapping.csv
+    description: All team abbreviations across seasons.
+    versions:
+      v1: [Abbreviated, Full Name]
+  ref_all_tournaments_stages_match_types_ids:
+    path: all_tournaments_stages_match_types_ids.csv
+    description: All tournament, stage and match-type IDs across seasons.
+    versions:
+      v1: [Tournament, Tournament ID, Stage, Stage ID, Match Type, Match Type ID, Year]

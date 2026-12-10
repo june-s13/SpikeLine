@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: agent_roles
+    description: >-
+      Reference list of agents and their roles. Maintained by hand: when Riot releases an
+      agent, the `dim_agents` role test warns until a row is added here.
+    config:
+      column_types:
+        agent_name: varchar
+        display_name: varchar
+        role: varchar
+        release_year: integer
+    columns:
+      - name: agent_name
+        description: Normalized agent key (lower-case, letters only), e.g. 'kayo'.
+        data_tests: [unique, not_null]
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [duelist, initiator, controller, sentinel]

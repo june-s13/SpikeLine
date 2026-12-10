@@ -1,0 +1,387 @@
+version: 2
+
+# Core marts (gold): a star schema over VCT competitive play.
+#   dims  : dim_tournaments, dim_stages, dim_teams, dim_players, dim_maps, dim_agents
+#   facts : fct_matches > fct_games > fct_player_games / fct_player_game_sides
+#           fct_team_rounds, fct_round_highlights, fct_draft_actions,
+#           fct_team_compositions > fct_team_game_agents
+
+models:
+  # ------------------------------------------------------------------ dimensions
+  - name: dim_tournaments
+    description: One row per tournament, with derived event tier and region.
+    columns:
+      - name: tournament_id
+        description: vlr.gg tournament ID.
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: event_tier
+        description: "Champions | Masters | VCT League | Qualifier | Challengers | Third-party."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Champions, Masters, VCT League, Qualifier, Challengers, Third-party]}
+              config: {meta: {dq_dimension: validity}}
+      - name: region
+        description: Region derived from the tournament name; 'International' for Champions and Masters.
+      - name: is_top_tier
+        description: True for Champions, Masters and the franchised VCT leagues.
+
+  - name: dim_stages
+    description: One row per tournament stage.
+    columns:
+      - name: stage_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: tournament_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_tournaments'), field: tournament_id}
+              config: {meta: {dq_dimension: consistency}}
+
+  - name: dim_teams
+    description: One row per vlr.gg team ID, labelled with its most recent name.
+    columns:
+      - name: team_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: name_variants
+        description: Number of distinct names the team used (renames, sponsor names).
+
+  - name: dim_players
+    description: One row per vlr.gg player ID, labelled with the most recent handle.
+    columns:
+      - name: player_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+
+  - name: dim_maps
+    description: One row per map, with the seasons it appeared in.
+    columns:
+      - name: map_name
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+
+  - name: dim_agents
+    description: Agents with roles from the agent_roles seed, plus any agent seen in the data.
+    columns:
+      - name: agent_name
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: role
+        description: "duelist | initiator | controller | sentinel; 'unknown' if missing from the seed."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [duelist, initiator, controller, sentinel]}
+              config:
+                severity: warn
+                meta: {dq_dimension: completeness}
+              description: Warns when a newly released agent is not yet in seeds/agent_roles.csv.
+
+  # ------------------------------------------------------------------ facts
+  - name: fct_matches
+    description: "Grain: one row per series (match_id)."
+    columns:
+      - name: match_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: tournament_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_tournaments'), field: tournament_id}
+              config: {meta: {dq_dimension: consistency}}
+      - name: team_a_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_teams'), field: team_id}
+              config: {meta: {dq_dimension: consistency}}
+      - name: team_a_maps_won
+        description: Maps won by team A, normalized when the source reported a Bo1 round score.
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 3}
+              config: {meta: {dq_dimension: validity}}
+      - name: series_score_unit
+        description: "'maps', or 'rounds' when the source reported a Bo1's round score as the series score."
+      - name: is_winner_consistent
+        description: True when the score-derived winner matches the source's 'X won' text.
+      - name: is_team_label_consistent
+        description: >-
+          True when both team names appear in the series' match name. False means a team
+          column carries the wrong entity (the NRG / 'Mega Minors' defect) and needs a reviewed
+          entry in vars.team_name_corrections.
+    data_tests:
+      - min_fraction_true:
+          name: fct_matches_winner_matches_result_text
+          arguments: {expression: is_winner_consistent, min_fraction: 0.99, group_by: season}
+          config:
+            severity: warn
+            meta: {dq_dimension: consistency}
+          description: >-
+            The winner implied by the score agrees with the source's result text. This test
+            found the NRG / 'Mega Minors' mislabel (see var team_name_corrections).
+      - expression_is_true:
+          name: fct_matches_team_labels_match_series_name
+          arguments: {expression: is_team_label_consistent}
+          config: {meta: {dq_dimension: accuracy}}
+          description: >-
+            Every team column names a team that appears in the series' match name. Error
+            severity: a mislabelled team would credit results to the wrong team ID.
+      - expression_is_true:
+          name: fct_matches_no_drawn_series
+          arguments: {expression: "team_a_maps_won <> team_b_maps_won or best_of_inferred = 2"}
+          config:
+            severity: warn
+            meta: {dq_dimension: validity}
+          description: Series cannot end in a draw, except 1-1 in best-of-2 formats.
+
+  - name: fct_games
+    description: >-
+      Grain: one row per map played (game_id). Attack/defense round splits are inferred from
+      round outcomes and validated against ground truth; the source's split is kept as
+      *_reported for transparency but is unreliable (swapped in about half of all games).
+    columns:
+      - name: game_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: match_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_matches'), field: match_id}
+              config:
+                severity: warn
+                meta: {dq_dimension: consistency}
+      - name: map_name
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_maps'), field: map_name}
+              config: {meta: {dq_dimension: consistency}}
+      - name: total_rounds
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 70}
+              config: {meta: {dq_dimension: validity}}
+      - name: team_a_attack_rounds
+        description: Regulation rounds team A won on attack (inferred from round outcomes).
+      - name: team_a_attack_rounds_reported
+        description: "UNRELIABLE: the source's attacker-round count for team A. Swapped in about half of all games."
+      - name: pick_type
+        description: "'team_pick' (picked in the veto), 'decider' (left over), or 'unknown' (no veto data)."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [team_pick, decider, unknown]}
+              config: {meta: {dq_dimension: validity}}
+      - name: picked_by_team_won
+        description: Whether the team that picked this map won it.
+    data_tests:
+      - min_fraction_true:
+          name: fct_games_round_splits_add_up
+          arguments:
+            expression: >-
+              team_a_attack_rounds + team_a_defense_rounds + team_a_overtime_rounds = team_a_rounds
+              and team_b_attack_rounds + team_b_defense_rounds + team_b_overtime_rounds = team_b_rounds
+            where: "team_a_attack_rounds is not null and team_b_attack_rounds is not null"
+            min_fraction: 0.99
+            group_by: season
+          config: {meta: {dq_dimension: consistency}}
+          description: Round-level data and the map score agree on how many rounds each team won.
+      - expression_is_true:
+          name: fct_games_no_drawn_maps
+          arguments: {expression: "team_a_rounds <> team_b_rounds"}
+          config:
+            severity: warn
+            meta: {dq_dimension: validity}
+          description: A map cannot end in a draw.
+
+  - name: fct_player_games
+    description: >-
+      Grain: one row per player per game (full-map scoreboard). Side splits are in
+      fct_player_game_sides; never add the two together.
+    columns:
+      - name: player_game_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: game_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_games'), field: game_id}
+              config: {meta: {dq_dimension: consistency}}
+      - name: player_id
+        description: vlr.gg player ID; NULL when the handle is ambiguous within the season.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_players'), field: player_id}
+              config: {meta: {dq_dimension: consistency}}
+      - name: player_id_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [resolved, ambiguous, unknown]}
+              config: {meta: {dq_dimension: validity}}
+      - name: team_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_teams'), field: team_id}
+              config: {meta: {dq_dimension: consistency}}
+      - name: agent_name
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_agents'), field: agent_name}
+              config: {meta: {dq_dimension: consistency}}
+      - name: kills
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 80}
+              config: {meta: {dq_dimension: validity}}
+          - max_null_fraction:
+              arguments: {max_fraction: 0.01, group_by: season}
+              config: {meta: {dq_dimension: completeness}}
+      - name: rating
+        description: vlr.gg rating. The source omits it for some games (37% of 2021 rows, 26% of 2024 rows).
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 5}
+              config: {meta: {dq_dimension: validity}}
+          - max_null_fraction:
+              arguments: {max_fraction: 0.10, group_by: season, where: "season >= 2023"}
+              config:
+                severity: warn
+                meta: {dq_dimension: completeness}
+              description: Known gap; ratings are missing upstream for part of 2024.
+      - name: kast
+        description: Share of rounds with a kill, assist, survival or trade (0-1).
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+              config: {meta: {dq_dimension: validity}}
+      - name: headshot_rate
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: fct_player_game_sides
+    description: "Grain: one row per player per game per side (attack, defense)."
+    columns:
+      - name: player_game_side_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: side
+        data_tests:
+          - accepted_values:
+              arguments: {values: [attack, defense]}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: fct_team_rounds
+    description: >-
+      Grain: one row per team per round per game. Economy, outcome, opponent buy, running
+      score and inferred side.
+    columns:
+      - name: team_round_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: round_number
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 70}
+              config: {meta: {dq_dimension: validity}}
+      - name: side
+        description: Inferred side ('attack' / 'defense'); NULL in overtime. Validated against player loadouts.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [attack, defense]}
+              config: {meta: {dq_dimension: validity}}
+      - name: buy_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: [pistol, eco, half_buy, full_buy]}
+              config: {meta: {dq_dimension: validity}}
+      - name: round_end_reason
+        data_tests:
+          - accepted_values:
+              arguments: {values: [elimination, spike_detonated, spike_defused, time_expired]}
+              config: {meta: {dq_dimension: validity}}
+      - name: team_rounds_won_before
+        description: Rounds this team had won before this round (running score).
+      - name: loadout_value
+        description: Team loadout value in credits. Not recorded before 2023.
+        data_tests:
+          - max_null_fraction:
+              arguments: {max_fraction: 0.01, group_by: season, where: "season >= 2023"}
+              config: {meta: {dq_dimension: completeness}}
+
+  - name: fct_round_highlights
+    description: >-
+      Grain: one row per (game, round, eliminator, eliminated, highlight type). A clutch's kills
+      also appear as a multi-kill, so count distinct rounds, not rows.
+    columns:
+      - name: highlight_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: highlight_category
+        data_tests:
+          - accepted_values:
+              arguments: {values: [multikill, clutch]}
+              config: {meta: {dq_dimension: validity}}
+      - name: highlight_size
+        data_tests:
+          - accepted_range:
+              arguments: {min_value: 1, max_value: 5}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: fct_draft_actions
+    description: "Grain: one row per pick or ban, numbered in draft order within the series."
+    columns:
+      - name: draft_action_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: action
+        data_tests:
+          - accepted_values:
+              arguments: {values: [pick, ban]}
+              config: {meta: {dq_dimension: validity}}
+    data_tests:
+      - unique_combination:
+          arguments: {combination: [match_id, action_number]}
+          config: {meta: {dq_dimension: uniqueness}}
+
+  - name: fct_team_compositions
+    description: "Grain: one row per team per game: the five agents played (2023+)."
+    columns:
+      - name: team_game_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: composition_key
+        description: The five agents, sorted and comma-joined; identical compositions share a key.
+    data_tests:
+      - min_fraction_true:
+          name: fct_team_compositions_have_five_agents
+          arguments: {expression: "agent_count = 5", min_fraction: 0.99}
+          config:
+            severity: warn
+            meta: {dq_dimension: completeness}
+
+  - name: fct_team_game_agents
+    description: "Grain: one row per agent per team per game. Bridge table for agent meta analysis."
+    columns:
+      - name: team_game_agent_id
+        data_tests:
+          - unique: {config: {meta: {dq_dimension: uniqueness}}}
+          - not_null: {config: {meta: {dq_dimension: completeness}}}
+      - name: agent_name
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_agents'), field: agent_name}
+              config: {meta: {dq_dimension: consistency}}

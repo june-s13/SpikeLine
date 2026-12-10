@@ -1,0 +1,35 @@
+Tournament,Stage,Match Type,Match Name,Team A,Team B,Team A Score,Team B Score,Match Result
+Valorant Champions 2026,Group Stage,Opening (C),Team Liquid vs Paper Rex,Team Liquid,Paper Rex,1,2,Paper Rex won
+Valorant Champions 2026,Group Stage,Opening (C),TYLOO vs G2 Esports,TYLOO,G2 Esports,0,2,G2 Esports won
+Valorant Champions 2026,Group Stage,Opening (D),Nongshim RedForce vs NRG,Nongshim RedForce,Mega Minors,0,2,NRG won
+Valorant Champions 2026,Group Stage,Opening (D),Karmine Corp vs Xi Lai Gaming,Karmine Corp,Xi Lai Gaming,2,0,Karmine Corp won
+Valorant Champions 2026,Group Stage,Opening (B),Global Esports vs Team Vitality,Global Esports,Team Vitality,1,2,Team Vitality won
+Valorant Champions 2026,Group Stage,Opening (B),LOUD vs EDward Gaming,LOUD,EDward Gaming,2,0,LOUD won
+Valorant Champions 2026,Group Stage,Opening (A),100 Thieves vs T1,100 Thieves,T1,2,0,100 Thieves won
+Valorant Champions 2026,Group Stage,Opening (A),JD Gaming vs FUT Esports,JD Gaming,FUT Esports,0,2,FUT Esports won
+Valorant Champions 2026,Group Stage,Winner's (C),G2 Esports vs Paper Rex,G2 Esports,Paper Rex,1,2,Paper Rex won
+Valorant Champions 2026,Group Stage,Winner's (D),Karmine Corp vs NRG,Karmine Corp,Mega Minors,1,2,NRG won
+Valorant Champions 2026,Group Stage,Winner's (B),Team Vitality vs LOUD,Team Vitality,LOUD,2,0,Team Vitality won
+Valorant Champions 2026,Group Stage,Winner's (A),100 Thieves vs FUT Esports,100 Thieves,FUT Esports,2,0,100 Thieves won
+Valorant Champions 2026,Group Stage,Elimination (C),TYLOO vs Team Liquid,TYLOO,Team Liquid,1,2,Team Liquid won
+Valorant Champions 2026,Group Stage,Elimination (D),Xi Lai Gaming vs Nongshim RedForce,Xi Lai Gaming,Nongshim RedForce,0,2,Nongshim RedForce won
+Valorant Champions 2026,Group Stage,Elimination (B),Global Esports vs EDward Gaming,Global Esports,EDward Gaming,2,0,Global Esports won
+Valorant Champions 2026,Group Stage,Elimination (A),T1 vs JD Gaming,T1,JD Gaming,2,1,T1 won
+Valorant Champions 2026,Group Stage,Decider (C),G2 Esports vs Team Liquid,G2 Esports,Team Liquid,2,0,G2 Esports won
+Valorant Champions 2026,Group Stage,Decider (D),Karmine Corp vs Nongshim RedForce,Karmine Corp,Nongshim RedForce,1,2,Nongshim RedForce won
+Valorant Champions 2026,Group Stage,Decider (B),LOUD vs Global Esports,LOUD,Global Esports,2,0,LOUD won
+Valorant Champions 2026,Group Stage,Decider (A),FUT Esports vs T1,FUT Esports,T1,0,2,T1 won
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,NRG vs T1,Mega Minors,T1,2,0,NRG won
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Paper Rex vs LOUD,Paper Rex,LOUD,0,2,LOUD won
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,100 Thieves vs G2 Esports,100 Thieves,G2 Esports,0,2,G2 Esports won
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Team Vitality vs Nongshim RedForce,Team Vitality,Nongshim RedForce,2,1,Team Vitality won
+Valorant Champions 2026,Playoffs,Lower Round 1,T1 vs Paper Rex,T1,Paper Rex,2,1,T1 won
+Valorant Champions 2026,Playoffs,Lower Round 1,100 Thieves vs Nongshim RedForce,100 Thieves,Nongshim RedForce,2,1,100 Thieves won
+Valorant Champions 2026,Playoffs,Upper Semifinals,NRG vs LOUD,Mega Minors,LOUD,1,2,LOUD won
+Valorant Champions 2026,Playoffs,Upper Semifinals,G2 Esports vs Team Vitality,G2 Esports,Team Vitality,0,2,Team Vitality won
+Valorant Champions 2026,Playoffs,Lower Round 2,NRG vs 100 Thieves,Mega Minors,100 Thieves,0,2,100 Thieves won
+Valorant Champions 2026,Playoffs,Lower Round 2,G2 Esports vs T1,G2 Esports,T1,2,1,G2 Esports won
+Valorant Champions 2026,Playoffs,Upper Final,Team Vitality vs LOUD,Team Vitality,LOUD,1,2,LOUD won
+Valorant Champions 2026,Playoffs,Lower Round 3,100 Thieves vs G2 Esports,100 Thieves,G2 Esports,2,1,100 Thieves won
+Valorant Champions 2026,Playoffs,Lower Final,Team Vitality vs 100 Thieves,Team Vitality,100 Thieves,3,1,Team Vitality won
+Valorant Champions 2026,Playoffs,Grand Final,LOUD vs Team Vitality,LOUD,Team Vitality,3,1,LOUD won

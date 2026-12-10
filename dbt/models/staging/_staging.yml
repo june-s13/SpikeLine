@@ -1,0 +1,109 @@
+version: 2
+
+# Staging (silver): one model per bronze table. Typed, trimmed, normalized names, exact
+# duplicates removed within each source file, reviewed entity corrections applied.
+# Grain is unchanged from the source.
+
+models:
+  - name: stg_vct__tournament_stages
+    description: Tournament / stage / match-type ID registry without the scraper's rollup rows.
+
+  - name: stg_vct__match_games
+    description: >-
+      Game registry: the authority for match_id and game_id. Since 2023 it also lists maps that
+      were never played (the unused third map of a 2-0); those have no round score.
+    columns:
+      - name: game_nk
+        description: Natural key of a game (tournament, stage, match type, match name, map), case-insensitive.
+
+  - name: stg_vct__players
+    description: Player handle to vlr.gg player ID, per season.
+
+  - name: stg_vct__teams
+    description: Team name to vlr.gg team ID, per season.
+
+  - name: stg_vct__team_abbreviations
+    description: Team abbreviation to full team name, per season.
+
+  - name: stg_vct__match_scores
+    description: Series results, one row per match.
+    columns:
+      - name: reported_winner_name
+        description: Winner as stated in the source's result text ('X won'), used to cross-check the score.
+
+  - name: stg_vct__map_scores
+    description: >-
+      Round score per map. The attack/defense columns are the source's own split, which ground
+      truth shows is swapped in about half of all games; marts use inferred sides instead.
+
+  - name: stg_vct__player_map_stats
+    description: Player scoreboards per map and side, plus 'All Maps' series rollups (is_series_rollup).
+    columns:
+      - name: side
+        description: "'all' (full map), 'attack' or 'defense'."
+        data_tests:
+          - not_null:
+              config: {meta: {dq_dimension: validity}}
+          - accepted_values:
+              arguments: {values: [all, attack, defense]}
+              config: {meta: {dq_dimension: validity}}
+      - name: agents
+        description: Agents the player used, normalized (e.g. 'kayo').
+
+  - name: stg_vct__draft_actions
+    description: Map veto actions in source order.
+    columns:
+      - name: action
+        data_tests:
+          - accepted_values:
+              arguments: {values: [pick, ban]}
+              config: {meta: {dq_dimension: validity}}
+
+  - name: stg_vct__eco_rounds
+    description: Team economy per round, with a conformed buy type across the 2023 taxonomy change.
+    columns:
+      - name: buy_type
+        description: "Conformed buy type: pistol | eco | half_buy | full_buy."
+        data_tests:
+          - not_null:
+              config:
+                meta: {dq_dimension: validity}
+                # A NULL means a new source label the conformance macro does not know.
+          - accepted_values:
+              arguments: {values: [pistol, eco, half_buy, full_buy]}
+              config: {meta: {dq_dimension: validity}}
+      - name: buy_type_source
+        description: Buy-type label as written in the source.
+      - name: buy_type_taxonomy
+        description: "'legacy' (2021-2022 labels) or 'modern' (2023+ labels)."
+
+  - name: stg_vct__round_outcomes
+    description: How each round ended, from each team's perspective.
+    columns:
+      - name: method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Elimination, Eliminated, Defused, Detonated Denied, Detonated, Failed Defused,
+                         Time Expiry (No Plant), Time Expiry (Failed to Plant)]
+              config: {meta: {dq_dimension: validity}}
+
+  - name: stg_vct__round_highlights
+    description: Multi-kill and clutch highlights. Not a full kill feed; never count rows as kills.
+    columns:
+      - name: highlight_category
+        data_tests:
+          - not_null:
+              config: {meta: {dq_dimension: validity}}
+
+  - name: stg_vct__team_compositions
+    description: Five-agent compositions per team per game (2023+, schema v2 only).
+
+  - name: stg_vct__player_tournament_stats
+    description: vlr.gg's pre-aggregated player stats, used only for reconciliation.
+
+  - name: stg_vct__player_loadouts
+    description: Per-player loadout and side per round (2023+). Ground truth for side validation.
+
+  - name: stg_vct__map_side_stats
+    description: The scraper's published attack/defense win rates, used only for reconciliation.

@@ -1,0 +1,173 @@
+Tournament,Stage,Match Type,Map,Game ID,Team,Opponent,Result,Agent 1,Agent 2,Agent 3,Agent 4,Agent 5
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Abyss,283269,Team Vitality,Nongshim RedForce,loss,Astra,Harbor,Jett,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Abyss,283269,Nongshim RedForce,Team Vitality,win,Harbor,Neon,Omen,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Abyss,283265,100 Thieves,G2 Esports,loss,Cypher,Harbor,Jett,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Abyss,283265,G2 Esports,100 Thieves,win,Astra,Harbor,Neon,Sova,Waylay
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Ascent,283266,100 Thieves,G2 Esports,loss,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Ascent,283266,G2 Esports,100 Thieves,win,Chamber,Neon,Omen,Sova,Vyse
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Split,283268,Team Vitality,Nongshim RedForce,win,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Split,283268,Nongshim RedForce,Team Vitality,loss,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Split,283274,Paper Rex,LOUD,loss,Fade,Omen,Raze,Viper,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Split,283274,LOUD,Paper Rex,win,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Haven,283270,Team Vitality,Nongshim RedForce,win,Astra,Chamber,Neon,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Haven,283270,Nongshim RedForce,Team Vitality,loss,Killjoy,Neon,Omen,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Lotus,283271,Mega Minors,T1,win,Fade,Omen,Raze,Viper,Vyse
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Lotus,283271,T1,NRG,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Summit,283272,Mega Minors,T1,win,Brimstone,Cypher,Kayo,Neon,Sova
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Summit,283272,T1,NRG,loss,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Sunset,283275,Paper Rex,LOUD,loss,Chamber,Fade,Omen,Raze,Sage
+Valorant Champions 2026,Playoffs,Upper Quarterfinals,Sunset,283275,LOUD,Paper Rex,win,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Upper Semifinals,Abyss,283277,G2 Esports,Team Vitality,loss,Astra,Harbor,Neon,Sova,Waylay
+Valorant Champions 2026,Playoffs,Upper Semifinals,Abyss,283277,Team Vitality,G2 Esports,win,Astra,Harbor,Jett,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Semifinals,Split,283278,G2 Esports,Team Vitality,loss,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Playoffs,Upper Semifinals,Split,283278,Team Vitality,G2 Esports,win,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Playoffs,Upper Semifinals,Haven,283280,Mega Minors,LOUD,loss,Chamber,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Upper Semifinals,Haven,283280,LOUD,NRG,win,Chamber,Neon,Omen,Sova,Viper
+Valorant Champions 2026,Playoffs,Upper Semifinals,Sunset,283281,Mega Minors,LOUD,win,Chamber,Fade,Kayo,Neon,Omen
+Valorant Champions 2026,Playoffs,Upper Semifinals,Sunset,283281,LOUD,NRG,loss,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Upper Semifinals,Summit,283282,Mega Minors,LOUD,loss,Brimstone,Cypher,Kayo,Neon,Sova
+Valorant Champions 2026,Playoffs,Upper Semifinals,Summit,283282,LOUD,NRG,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Playoffs,Upper Final,Lotus,283283,Team Vitality,LOUD,win,Chamber,Fade,Omen,Raze,Viper
+Valorant Champions 2026,Playoffs,Upper Final,Lotus,283283,LOUD,Team Vitality,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Playoffs,Upper Final,Summit,283284,Team Vitality,LOUD,loss,Chamber,Fade,Harbor,Neon,Phoenix
+Valorant Champions 2026,Playoffs,Upper Final,Summit,283284,LOUD,Team Vitality,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Playoffs,Upper Final,Haven,283285,Team Vitality,LOUD,loss,Astra,Chamber,Neon,Sova,Yoru
+Valorant Champions 2026,Playoffs,Upper Final,Haven,283285,LOUD,Team Vitality,win,Chamber,Neon,Omen,Sova,Viper
+Valorant Champions 2026,Playoffs,Grand Final,Summit,283286,LOUD,Team Vitality,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Playoffs,Grand Final,Summit,283286,Team Vitality,LOUD,loss,Chamber,Fade,Harbor,Neon,Phoenix
+Valorant Champions 2026,Playoffs,Grand Final,Lotus,283287,LOUD,Team Vitality,loss,Fade,Neon,Omen,Viper,Vyse
+Valorant Champions 2026,Playoffs,Grand Final,Lotus,283287,Team Vitality,LOUD,win,Chamber,Fade,Omen,Raze,Viper
+Valorant Champions 2026,Playoffs,Grand Final,Sunset,283288,LOUD,Team Vitality,win,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Grand Final,Sunset,283288,Team Vitality,LOUD,loss,Chamber,Fade,Kayo,Neon,Omen
+Valorant Champions 2026,Playoffs,Grand Final,Haven,283289,LOUD,Team Vitality,win,Chamber,Neon,Omen,Sova,Viper
+Valorant Champions 2026,Playoffs,Grand Final,Haven,283289,Team Vitality,LOUD,loss,Astra,Chamber,Neon,Sova,Yoru
+Valorant Champions 2026,Playoffs,Lower Round 1,Summit,283291,100 Thieves,Nongshim RedForce,win,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Playoffs,Lower Round 1,Summit,283291,Nongshim RedForce,100 Thieves,loss,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Playoffs,Lower Round 1,Summit,283296,T1,Paper Rex,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Playoffs,Lower Round 1,Summit,283296,Paper Rex,T1,loss,Fade,Neon,Omen,Sage,Viper
+Valorant Champions 2026,Playoffs,Lower Round 1,Sunset,283292,100 Thieves,Nongshim RedForce,loss,Chamber,Fade,Neon,Omen,Phoenix
+Valorant Champions 2026,Playoffs,Lower Round 1,Sunset,283292,Nongshim RedForce,100 Thieves,win,Cypher,Fade,Neon,Omen,Yoru
+Valorant Champions 2026,Playoffs,Lower Round 1,Ascent,283293,100 Thieves,Nongshim RedForce,win,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Lower Round 1,Ascent,283293,Nongshim RedForce,100 Thieves,loss,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Lower Round 1,Ascent,283295,T1,Paper Rex,loss,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Lower Round 1,Ascent,283295,Paper Rex,T1,win,Chamber,Omen,Sage,Sova,Yoru
+Valorant Champions 2026,Playoffs,Lower Round 1,Lotus,283294,T1,Paper Rex,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Playoffs,Lower Round 1,Lotus,283294,Paper Rex,T1,loss,Fade,Omen,Raze,Vyse,Yoru
+Valorant Champions 2026,Playoffs,Lower Round 2,Sunset,283297,Mega Minors,100 Thieves,loss,Chamber,Fade,Kayo,Neon,Omen
+Valorant Champions 2026,Playoffs,Lower Round 2,Sunset,283297,100 Thieves,NRG,win,Cypher,Fade,Neon,Omen,Phoenix
+Valorant Champions 2026,Playoffs,Lower Round 2,Haven,283298,Mega Minors,100 Thieves,loss,Chamber,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Lower Round 2,Haven,283298,100 Thieves,NRG,win,Cypher,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Lower Round 2,Lotus,283300,G2 Esports,T1,win,Omen,Raze,Skye,Viper,Vyse
+Valorant Champions 2026,Playoffs,Lower Round 2,Lotus,283300,T1,G2 Esports,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Playoffs,Lower Round 2,Abyss,283301,G2 Esports,T1,loss,Astra,Harbor,Neon,Sova,Waylay
+Valorant Champions 2026,Playoffs,Lower Round 2,Abyss,283301,T1,G2 Esports,win,Harbor,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Playoffs,Lower Round 2,Ascent,283302,G2 Esports,T1,win,Chamber,Neon,Omen,Sova,Vyse
+Valorant Champions 2026,Playoffs,Lower Round 2,Ascent,283302,T1,G2 Esports,loss,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Playoffs,Lower Round 3,Lotus,283303,100 Thieves,G2 Esports,loss,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Playoffs,Lower Round 3,Lotus,283303,G2 Esports,100 Thieves,win,Omen,Raze,Skye,Viper,Vyse
+Valorant Champions 2026,Playoffs,Lower Round 3,Ascent,283304,100 Thieves,G2 Esports,win,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Lower Round 3,Ascent,283304,G2 Esports,100 Thieves,loss,Chamber,Neon,Omen,Sova,Vyse
+Valorant Champions 2026,Playoffs,Lower Round 3,Summit,283305,100 Thieves,G2 Esports,win,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Playoffs,Lower Round 3,Summit,283305,G2 Esports,100 Thieves,loss,Chamber,Fade,Harbor,Neon,Vyse
+Valorant Champions 2026,Playoffs,Lower Final,Split,283306,Team Vitality,100 Thieves,loss,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Playoffs,Lower Final,Split,283306,100 Thieves,Team Vitality,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Playoffs,Lower Final,Lotus,283308,Team Vitality,100 Thieves,win,Chamber,Fade,Omen,Raze,Viper
+Valorant Champions 2026,Playoffs,Lower Final,Lotus,283308,100 Thieves,Team Vitality,loss,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Playoffs,Lower Final,Ascent,283309,Team Vitality,100 Thieves,win,Chamber,Omen,Sage,Sova,Yoru
+Valorant Champions 2026,Playoffs,Lower Final,Ascent,283309,100 Thieves,Team Vitality,loss,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Playoffs,Lower Final,Summit,286701,Team Vitality,100 Thieves,win,Chamber,Fade,Harbor,Neon,Phoenix
+Valorant Champions 2026,Playoffs,Lower Final,Summit,286701,100 Thieves,Team Vitality,loss,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Group Stage,Opening (A),Summit,283151,100 Thieves,T1,win,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Group Stage,Opening (A),Summit,283151,T1,100 Thieves,loss,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Group Stage,Opening (A),Summit,283155,JD Gaming,FUT Esports,loss,Cypher,Fade,Omen,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (A),Summit,283155,FUT Esports,JD Gaming,win,Cypher,Fade,Harbor,Neon,Phoenix
+Valorant Champions 2026,Group Stage,Opening (A),Ascent,283152,100 Thieves,T1,win,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Opening (A),Ascent,283152,T1,100 Thieves,loss,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Group Stage,Opening (A),Ascent,283154,JD Gaming,FUT Esports,loss,Cypher,Deadlock,Omen,Sova,Yoru
+Valorant Champions 2026,Group Stage,Opening (A),Ascent,283154,FUT Esports,JD Gaming,win,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Winner's (A),Split,283157,100 Thieves,FUT Esports,win,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Group Stage,Winner's (A),Split,283157,FUT Esports,100 Thieves,loss,Neon,Omen,Raze,Skye,Viper
+Valorant Champions 2026,Group Stage,Winner's (A),Lotus,283158,100 Thieves,FUT Esports,win,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Group Stage,Winner's (A),Lotus,283158,FUT Esports,100 Thieves,loss,Cypher,Fade,Jett,Neon,Omen
+Valorant Champions 2026,Group Stage,Elimination (A),Lotus,283160,T1,JD Gaming,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Elimination (A),Lotus,283160,JD Gaming,T1,loss,Chamber,Fade,Omen,Raze,Vyse
+Valorant Champions 2026,Group Stage,Elimination (A),Abyss,283161,T1,JD Gaming,loss,Brimstone,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Elimination (A),Abyss,283161,JD Gaming,T1,win,Harbor,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Elimination (A),Haven,283162,T1,JD Gaming,win,Killjoy,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Elimination (A),Haven,283162,JD Gaming,T1,loss,Cypher,Neon,Omen,Sova,Waylay
+Valorant Champions 2026,Group Stage,Decider (A),Sunset,283163,FUT Esports,T1,loss,Cypher,Neon,Omen,Sova,Waylay
+Valorant Champions 2026,Group Stage,Decider (A),Sunset,283163,T1,FUT Esports,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Group Stage,Decider (A),Ascent,283164,FUT Esports,T1,loss,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Decider (A),Ascent,283164,T1,FUT Esports,win,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Group Stage,Opening (B),Abyss,283166,Global Esports,Team Vitality,loss,Astra,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (B),Abyss,283166,Team Vitality,Global Esports,win,Astra,Harbor,Jett,Sova,Yoru
+Valorant Champions 2026,Group Stage,Opening (B),Ascent,283167,Global Esports,Team Vitality,win,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Group Stage,Opening (B),Ascent,283167,Team Vitality,Global Esports,loss,Chamber,Omen,Sage,Sova,Yoru
+Valorant Champions 2026,Group Stage,Opening (B),Summit,283168,Global Esports,Team Vitality,loss,Astra,Raze,Skye,Tejo,Veto
+Valorant Champions 2026,Group Stage,Opening (B),Summit,283168,Team Vitality,Global Esports,win,Chamber,Harbor,Neon,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Opening (B),Summit,283170,LOUD,EDward Gaming,win,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Group Stage,Opening (B),Summit,283170,EDward Gaming,LOUD,loss,Breach,Cypher,Omen,Tejo,Waylay
+Valorant Champions 2026,Group Stage,Opening (B),Lotus,283169,LOUD,EDward Gaming,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Opening (B),Lotus,283169,EDward Gaming,LOUD,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Winner's (B),Ascent,285206,Team Vitality,LOUD,win,Chamber,Omen,Sage,Sova,Yoru
+Valorant Champions 2026,Group Stage,Winner's (B),Ascent,285206,LOUD,Team Vitality,loss,Cypher,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Winner's (B),Summit,285207,Team Vitality,LOUD,win,Chamber,Fade,Harbor,Neon,Phoenix
+Valorant Champions 2026,Group Stage,Winner's (B),Summit,285207,LOUD,Team Vitality,loss,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Group Stage,Elimination (B),Summit,283175,Global Esports,EDward Gaming,win,Astra,Chamber,Fade,Neon,Sage
+Valorant Champions 2026,Group Stage,Elimination (B),Summit,283175,EDward Gaming,Global Esports,loss,Fade,Neon,Omen,Sage,Yoru
+Valorant Champions 2026,Group Stage,Elimination (B),Sunset,283176,Global Esports,EDward Gaming,win,Chamber,Fade,Neon,Omen,Yoru
+Valorant Champions 2026,Group Stage,Elimination (B),Sunset,283176,EDward Gaming,Global Esports,loss,Cypher,Kayo,Neon,Omen,Sova
+Valorant Champions 2026,Group Stage,Decider (B),Split,283178,LOUD,Global Esports,win,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Group Stage,Decider (B),Split,283178,Global Esports,LOUD,loss,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Group Stage,Decider (B),Sunset,283179,LOUD,Global Esports,win,Chamber,Neon,Omen,Sage,Sova
+Valorant Champions 2026,Group Stage,Decider (B),Sunset,283179,Global Esports,LOUD,loss,Chamber,Fade,Neon,Omen,Yoru
+Valorant Champions 2026,Group Stage,Opening (C),Lotus,283186,Team Liquid,Paper Rex,loss,Cypher,Fade,Omen,Raze,Yoru
+Valorant Champions 2026,Group Stage,Opening (C),Lotus,283186,Paper Rex,Team Liquid,win,Fade,Omen,Raze,Vyse,Yoru
+Valorant Champions 2026,Group Stage,Opening (C),Lotus,283181,TYLOO,G2 Esports,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Opening (C),Lotus,283181,G2 Esports,TYLOO,win,Omen,Raze,Skye,Viper,Vyse
+Valorant Champions 2026,Group Stage,Opening (C),Sunset,283182,TYLOO,G2 Esports,loss,Chamber,Fade,Neon,Omen,Sage
+Valorant Champions 2026,Group Stage,Opening (C),Sunset,283182,G2 Esports,TYLOO,win,Chamber,Neon,Omen,Sage,Skye
+Valorant Champions 2026,Group Stage,Opening (C),Ascent,283184,Team Liquid,Paper Rex,loss,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Opening (C),Ascent,283184,Paper Rex,Team Liquid,win,Chamber,Omen,Sage,Sova,Yoru
+Valorant Champions 2026,Group Stage,Opening (C),Haven,283185,Team Liquid,Paper Rex,win,Fade,Harbor,Killjoy,Raze,Yoru
+Valorant Champions 2026,Group Stage,Opening (C),Haven,283185,Paper Rex,Team Liquid,loss,Astra,Chamber,Fade,Phoenix,Yoru
+Valorant Champions 2026,Group Stage,Winner's (C),Split,283187,G2 Esports,Paper Rex,win,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Group Stage,Winner's (C),Split,283187,Paper Rex,G2 Esports,loss,Fade,Omen,Raze,Viper,Yoru
+Valorant Champions 2026,Group Stage,Winner's (C),Haven,283188,G2 Esports,Paper Rex,loss,Chamber,Fade,Neon,Omen,Yoru
+Valorant Champions 2026,Group Stage,Winner's (C),Haven,283188,Paper Rex,G2 Esports,win,Astra,Chamber,Fade,Phoenix,Yoru
+Valorant Champions 2026,Group Stage,Winner's (C),Lotus,283189,G2 Esports,Paper Rex,loss,Omen,Raze,Skye,Viper,Vyse
+Valorant Champions 2026,Group Stage,Winner's (C),Lotus,283189,Paper Rex,G2 Esports,win,Fade,Omen,Raze,Vyse,Yoru
+Valorant Champions 2026,Group Stage,Elimination (C),Split,283190,TYLOO,Team Liquid,loss,Jett,Omen,Raze,Skye,Viper
+Valorant Champions 2026,Group Stage,Elimination (C),Split,283190,Team Liquid,TYLOO,win,Astra,Fade,Raze,Viper,Yoru
+Valorant Champions 2026,Group Stage,Elimination (C),Summit,283191,TYLOO,Team Liquid,win,Cypher,Fade,Omen,Phoenix,Waylay
+Valorant Champions 2026,Group Stage,Elimination (C),Summit,283191,Team Liquid,TYLOO,loss,Fade,Harbor,Raze,Vyse,Yoru
+Valorant Champions 2026,Group Stage,Elimination (C),Lotus,283192,TYLOO,Team Liquid,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Elimination (C),Lotus,283192,Team Liquid,TYLOO,win,Cypher,Fade,Omen,Raze,Yoru
+Valorant Champions 2026,Group Stage,Decider (C),Split,283193,G2 Esports,Team Liquid,win,Chamber,Neon,Omen,Skye,Viper
+Valorant Champions 2026,Group Stage,Decider (C),Split,283193,Team Liquid,G2 Esports,loss,Astra,Fade,Raze,Viper,Yoru
+Valorant Champions 2026,Group Stage,Decider (C),Abyss,283194,G2 Esports,Team Liquid,win,Astra,Harbor,Neon,Sova,Waylay
+Valorant Champions 2026,Group Stage,Decider (C),Abyss,283194,Team Liquid,G2 Esports,loss,Cypher,Harbor,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (D),Sunset,283196,Karmine Corp,Xi Lai Gaming,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Opening (D),Sunset,283196,Xi Lai Gaming,Karmine Corp,loss,Cypher,Fade,Omen,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (D),Abyss,283197,Karmine Corp,Xi Lai Gaming,win,Cypher,Omen,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (D),Abyss,283197,Xi Lai Gaming,Karmine Corp,loss,Astra,Harbor,Sova,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Opening (D),Lotus,283199,Nongshim RedForce,NRG,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Opening (D),Lotus,283199,Mega Minors,Nongshim RedForce,win,Fade,Omen,Raze,Viper,Vyse
+Valorant Champions 2026,Group Stage,Opening (D),Split,283200,Nongshim RedForce,NRG,loss,Fade,Neon,Omen,Viper,Yoru
+Valorant Champions 2026,Group Stage,Opening (D),Split,283200,Mega Minors,Nongshim RedForce,win,Fade,Neon,Omen,Raze,Viper
+Valorant Champions 2026,Group Stage,Winner's (D),Ascent,283202,Karmine Corp,NRG,win,Cypher,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Winner's (D),Ascent,283202,Mega Minors,Karmine Corp,loss,Cypher,Jett,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Winner's (D),Summit,283203,Karmine Corp,NRG,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Winner's (D),Summit,283203,Mega Minors,Karmine Corp,win,Brimstone,Cypher,Kayo,Neon,Sova
+Valorant Champions 2026,Group Stage,Winner's (D),Haven,283204,Karmine Corp,NRG,loss,Cypher,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Winner's (D),Haven,283204,Mega Minors,Karmine Corp,win,Chamber,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Elimination (D),Summit,283205,Xi Lai Gaming,Nongshim RedForce,loss,Chamber,Fade,Omen,Sage,Waylay
+Valorant Champions 2026,Group Stage,Elimination (D),Summit,283205,Nongshim RedForce,Xi Lai Gaming,win,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Group Stage,Elimination (D),Sunset,283206,Xi Lai Gaming,Nongshim RedForce,loss,Cypher,Fade,Omen,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Elimination (D),Sunset,283206,Nongshim RedForce,Xi Lai Gaming,win,Cypher,Fade,Omen,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Decider (D),Sunset,283208,Karmine Corp,Nongshim RedForce,win,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Decider (D),Sunset,283208,Nongshim RedForce,Karmine Corp,loss,Cypher,Fade,Omen,Waylay,Yoru
+Valorant Champions 2026,Group Stage,Decider (D),Summit,283209,Karmine Corp,Nongshim RedForce,loss,Chamber,Fade,Neon,Omen,Viper
+Valorant Champions 2026,Group Stage,Decider (D),Summit,283209,Nongshim RedForce,Karmine Corp,win,Chamber,Fade,Harbor,Neon,Sage
+Valorant Champions 2026,Group Stage,Decider (D),Haven,283210,Karmine Corp,Nongshim RedForce,loss,Cypher,Neon,Omen,Phoenix,Sova
+Valorant Champions 2026,Group Stage,Decider (D),Haven,283210,Nongshim RedForce,Karmine Corp,win,Killjoy,Neon,Omen,Sova,Yoru
