@@ -15,15 +15,42 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
-# Python 3.11+ is required.
-$python = (Get-Command python -ErrorAction SilentlyContinue)
-if (-not $python) { throw "Python was not found. Install Python 3.11 or newer from python.org." }
-$version = & python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
-if ([version]$version -lt [version]"3.11") { throw "Python $version found; 3.11 or newer is required." }
+# Python 3.11+ is required. Leave any active virtual environment first, so its Python is not used.
+if ($env:VIRTUAL_ENV -and (Get-Command deactivate -ErrorAction SilentlyContinue)) { deactivate }
+
+# Prefer the Windows "py" launcher, which picks the newest installed Python; fall back to "python".
+function Get-PythonVersion([string[]]$cmd) {
+    try {
+        $exe = $cmd[0]; $rest = @($cmd | Select-Object -Skip 1)
+        $out = & $exe @rest -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}|{sys.executable}')" 2>$null
+        if ($LASTEXITCODE -eq 0 -and $out -match '^(\d+\.\d+)\|(.+)$') { return @{ Version = [version]$Matches[1]; Path = $Matches[2]; Cmd = $cmd } }
+    } catch {}
+    return $null
+}
+$candidates = @(@("py", "-3"), @("python"), @("python3")) | ForEach-Object { Get-PythonVersion $_ } | Where-Object { $_ }
+$found = $candidates | Where-Object { $_.Version -ge [version]"3.11" } | Sort-Object { $_.Version } -Descending | Select-Object -First 1
+if (-not $found) {
+    $seen = ($candidates | ForEach-Object { "$($_.Version) at $($_.Path)" }) -join "; "
+    if (-not $seen) { $seen = "none" }
+    throw "Python 3.11 or newer is required. Found: $seen. Install it from python.org (tick 'Add python.exe to PATH')."
+}
+Write-Host "Using Python $($found.Version) at $($found.Path)"
+$py = $found.Cmd
+
+# Recreate .venv if it was built with an older Python.
+if (Test-Path ".venv\Scripts\python.exe") {
+    $venv = Get-PythonVersion @(".venv\Scripts\python.exe")
+    if (-not $venv -or $venv.Version -lt [version]"3.11") {
+        Write-Host "Existing .venv uses an older Python; recreating it..." -ForegroundColor Yellow
+        Remove-Item -Recurse -Force ".venv"
+    }
+}
 
 if (-not (Test-Path ".venv")) {
     Write-Host "Creating virtual environment (.venv)..."
-    python -m venv .venv
+    $exe = $py[0]; $rest = @($py | Select-Object -Skip 1)
+    & $exe @rest -m venv .venv
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the virtual environment." }
 }
 . .\.venv\Scripts\Activate.ps1
 
