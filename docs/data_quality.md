@@ -7,7 +7,7 @@ Quality is checked in two layers and reported as one picture.
 | Layer | Runs | Checks | On failure |
 |---|---|---|---|
 | **Bronze gate** (Python) | after ingestion, before any transformation | files present, schema contract, malformed rows, volume change, source age, latest season, key-column nulls, exact duplicates | the run stops before dbt |
-| **Warehouse** (dbt) | during `dbt build` | 105 tests: uniqueness of every grain, relationships, accepted values and ranges, completeness thresholds, cross-fact consistency, reconciliations against independent sources | `error` tests fail the build; `warn` tests are reported |
+| **Warehouse** (dbt) | during `dbt build` | 106 tests: uniqueness of every grain, relationships, accepted values and ranges, completeness thresholds, cross-fact consistency, reconciliations against independent sources | `error` tests fail the build; `warn` tests are reported |
 | **Report** | after both, even if something failed | merges both layers by dimension; snapshots the monitoring tables | `fail` blocks publishing to gold |
 
 Every check carries a **dimension** (completeness, validity, uniqueness, consistency,
@@ -15,7 +15,7 @@ accuracy, timeliness) and a **severity**. Results go to `reports/dq_report.md`,
 `reports/dq_report.json` and an append-only history (`lake/_meta/dq_history.jsonl`) that
 the dashboard charts over time.
 
-Latest full run on the real data: **303 checks: 287 pass, 16 warn, 0 fail.** Every warning
+Latest full run on the real data: **304 checks: 288 pass, 16 warn, 0 fail.** Every warning
 corresponds to a documented source issue below.
 
 ## Service level objectives
@@ -121,23 +121,22 @@ the same team ("MateRy" and "Matery", JO Clan, 2021), so row keys use exact hand
 | New agents (e.g. Miks, March 2026) | — | warn-level test until `seeds/agent_roles.csv` is updated |
 | Sponsor renames in result text ("Nightblood Converse") | 2 series | warning |
 
-## Bugs the checks caught in this pipeline
+## Pipeline safeguards
 
-The checks also caught bugs in the pipeline itself during development, which is the point
-of having them:
+Some checks protect the pipeline's own correctness rather than the source data:
 
-* **Cross-season deduplication.** An early dedupe macro compared rows across seasons, so a
-  player listed in several seasons was kept only in the first. Player ID resolution fell to
-  about 45% for 2023-2026; the resolution monitor exposed it. Deduplication is now scoped
-  to a single source file.
-* **Case-insensitive grain keys.** A uniqueness test failed on highlights because two
-  different players' handles differed only by case.
-* **Stale dbt results.** In an Airflow test run, dbt failed before writing results, and the
-  DQ report read results from an earlier, unrelated build and allowed publishing. dbt
-  artifacts are now scoped to each lake, and results older than the current run are
-  reported as a failure.
-* **Docs overwriting test results.** `dbt docs generate` rewrote `run_results.json`; docs
-  now use their own target directory.
+* **Deduplication is scoped to a single source file.** The same player or team appears in
+  every season's ID file, and those rows are not duplicates. The per-season resolution
+  monitor (`mon_key_resolution`) would show a sharp drop if rows were ever over-deduplicated.
+* **Row keys use exact handles.** ID lookup is case-insensitive, but grain keys are not:
+  two different players on one team can have handles that differ only by letter case
+  (for example "MateRy" and "Matery", JO Clan, 2021). Uniqueness tests enforce every grain.
+* **dbt results must belong to the current run.** dbt artifacts are scoped to each lake,
+  and the DQ report treats results older than the current run as a failure
+  (`dbt_results_current`). A dbt step that crashes before writing results can therefore
+  never be reported, or published, on an earlier build's results.
+* **Docs generation never touches test results.** `dbt docs generate` writes to its own
+  target directory, so the build's `run_results.json` stays intact for the DQ report.
 
 ## Adding a check
 

@@ -112,8 +112,8 @@ unreliable, so sides are inferred from how rounds ended and checked against a th
 
 **dbt runs as a subprocess, with artifacts scoped to the lake.** dbt's DuckDB connection
 then never collides with publishing, test results from one environment are never read as
-another's, and the DQ report rejects dbt results older than the current run. That last
-check exists because the Airflow DAG once published on stale results; see the runbook.
+another's, and the DQ report rejects dbt results older than the current run. A dbt step
+that fails before writing results can never be reported on an earlier build's results.
 
 **Publishing is gated and decoupled.** Consumers read Parquet in `lake/gold`, not the
 DuckDB file. DuckDB allows a single writer, so a dashboard holding the warehouse open would
@@ -141,8 +141,8 @@ detect_changes ──► list_seasons ──► ingest_season[ ] (mapped, ≤3 i
 * **`publish_gold` emits an Asset**, so downstream DAGs can be scheduled on fresh gold
   data instead of on a clock.
 * Tested two ways: a DagBag import test in CI, and full `airflow dags test` runs on
-  synthetic data during development (every task succeeds; a second run with unchanged
-  inputs stops after `detect_changes`).
+  synthetic data (every task succeeds; a second run with unchanged inputs stops after
+  `detect_changes`).
 
 ## Streaming (Kafka)
 

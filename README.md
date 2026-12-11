@@ -66,7 +66,7 @@ flowchart LR
     ingest --> bronze[("Bronze<br/>Parquet")]
     bronze --> gate{"Bronze<br/>DQ gate"}
     gate --> dbt["dbt on DuckDB<br/>staging → intermediate<br/>→ star schema + marts"]
-    dbt --> dq["DQ report<br/>105 dbt tests + bronze checks"]
+    dbt --> dq["DQ report<br/>106 dbt tests + bronze checks"]
     dq --> pub{"Publish<br/>gate"}
     pub --> gold[("Gold<br/>Parquet")]
     gold --> dash["Dashboard"]
@@ -81,7 +81,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 |---|---|
 | Ingestion | 136 files, 1.4 GB CSV → 82 MB Parquet in about 7 s; incremental by content hash; malformed rows quarantined |
 | Warehouse | 51 dbt models: 16 staging, 7 intermediate, 6 dimensions, 9 facts, 6 analytics marts, 7 monitoring |
-| Quality | 303 checks per run: 105 dbt tests plus the bronze gate, including 8 SLOs, 3 of them against independent sources |
+| Quality | 304 checks per run: 106 dbt tests plus the bronze gate, including 8 SLOs, 3 of them against independent sources |
 | End to end | about 50 s from raw CSV to published gold on 2 CPUs |
 
 ## Quickstart
@@ -191,7 +191,7 @@ image builds.
 |---|---|
 | Raw data → clean, documented, queryable datasets | staging/intermediate/marts in `dbt/`; generated [data dictionary](docs/data_dictionary.md) |
 | Relational data modeling | star schema with declared grains, surrogate and natural keys ([data model](docs/data_model.md)) |
-| Data validation: accuracy, timeliness, completeness | bronze gate, 105 dbt tests, SLOs, reconciliations against independent sources |
+| Data validation: accuracy, timeliness, completeness | bronze gate, 106 dbt tests, SLOs, reconciliations against independent sources |
 | Pipelines and orchestration | Airflow 3 DAG: change detection, dynamic task mapping, quality gates, Assets |
 | Distributed and concurrent processing | parallel ingestion with partition-scoped state; Kafka partitioning and delivery semantics |
 | Cloud readiness | Parquet and object-storage layout; [cloud mapping](docs/cloud_deployment.md) |
