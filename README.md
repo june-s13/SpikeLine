@@ -220,3 +220,5 @@ dataset author and to vlr.gg; all statistics belong to their original sources.
 A real-data sample (two full events, 13 MB) is committed in [data/sample](data/README.md).
 The full 1.4 GB download is not, because several files exceed GitHub's 100 MB file limit;
 download it from Kaggle to run on all six seasons.
+
+SpikeLine isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
