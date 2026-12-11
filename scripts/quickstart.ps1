@@ -33,8 +33,12 @@ pip install -e ".[dev,dashboard]" --quiet
 if ($LASTEXITCODE -ne 0) { throw "Installation failed; see the pip output above." }
 
 if ($RawDir -ne "") { $env:VCT_RAW_DIR = (Resolve-Path $RawDir).Path }
+elseif (Test-Path "data\vct_2024") {
+    Write-Host "Using the full download in data\." -ForegroundColor Green
+    $env:VCT_RAW_DIR = (Resolve-Path "data").Path
+}
 elseif (-not (Test-Path "..\vct_2024")) {
-    Write-Host "No full download next to the project; using the committed sample (data\sample)." -ForegroundColor Yellow
+    Write-Host "No full download in data\ or next to the project; using the committed sample (data\sample)." -ForegroundColor Yellow
     $env:VCT_RAW_DIR = (Resolve-Path "data\sample").Path
 }
 

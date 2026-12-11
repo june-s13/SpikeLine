@@ -22,6 +22,16 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
+def default_raw_dir() -> Path:
+    """Where the Kaggle download is looked for when VCT_RAW_DIR is not set:
+    the project's own data/ folder if the season folders were copied there,
+    otherwise the folder the project sits in."""
+    in_project = PROJECT_ROOT / "data"
+    if any(p.is_dir() for p in in_project.glob("vct_20*")):
+        return in_project
+    return PROJECT_ROOT.parent
+
+
 def _env_path(name: str, default: Path) -> Path:
     value = os.environ.get(name)
     return Path(value).expanduser().resolve() if value else default.resolve()
@@ -75,12 +85,12 @@ class Settings:
     def from_env(cls) -> Settings:
         """Build settings from VCT_* environment variables.
 
-        VCT_RAW_DIR defaults to the parent of the project folder, because the project is
-        meant to sit next to the vct_2021 ... vct_2026 folders from the Kaggle download.
+        VCT_RAW_DIR defaults to data/ when the vct_2021 ... vct_2026 folders from the
+        Kaggle download were copied there, and otherwise to the folder the project sits in.
         """
         lake_dir = _env_path("VCT_LAKE_DIR", PROJECT_ROOT / "lake")
         return cls(
-            raw_dir=_env_path("VCT_RAW_DIR", PROJECT_ROOT.parent),
+            raw_dir=_env_path("VCT_RAW_DIR", default_raw_dir()),
             lake_dir=lake_dir,
             contracts_path=_env_path("VCT_CONTRACTS_PATH", PROJECT_ROOT / "config" / "contracts.yml"),
             dbt_project_dir=_env_path("VCT_DBT_PROJECT_DIR", PROJECT_ROOT / "dbt"),

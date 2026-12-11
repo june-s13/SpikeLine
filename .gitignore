@@ -4,10 +4,12 @@ reports/
 fixtures_raw/
 *.duckdb
 *.duckdb.wal
-# the full Kaggle download lives next to the project, never inside it;
-# data/sample/ (credited, small) is committed
+# the full Kaggle download (next to the project or copied into data/) is never committed;
+# data/sample/ (credited, small) is
 /vct_20*/
 /all_ids/
+/data/vct_20*/
+/data/all_ids/
 
 # dbt
 dbt/target/

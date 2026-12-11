@@ -29,6 +29,9 @@ It is rebuilt from the full download with `python scripts/make_sample.py --raw .
 ## Why not the full dataset
 
 The full download is 1.4 GB, and several files are larger than GitHub's 100 MB per-file limit
-(`kills.csv` is 150 MB, `rounds_kills.csv` 126 MB). Download it from Kaggle and place the
-`vct_2021` ... `vct_2026` and `all_ids` folders next to this project (the default input), or
-point `VCT_RAW_DIR` at them.
+(`kills.csv` is 150 MB, `rounds_kills.csv` 126 MB). Download it from Kaggle and put the
+`vct_2021` ... `vct_2026` and `all_ids` folders in one of these places:
+
+- **in this `data/` folder** (next to `sample/`): picked up automatically, and ignored by git;
+- **next to the project folder**: the default when `data/` holds no season folders;
+- **anywhere else**: point `VCT_RAW_DIR` at that folder.
