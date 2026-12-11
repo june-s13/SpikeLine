@@ -6,7 +6,7 @@
 
 **Data pipeline & analytics for VCT 2021-2026 built via dbt, DuckDB, Airflow, Kafka, Streamlit.**
 
-![SpikeLine dashboard: attack vs defense round-win balance per map, 2026](docs/images/dashboard.png)
+![SpikeLine dashboard: 2026 overview and share of maps going to overtime by season](docs/images/dashboard.png)
 
 A production-style data pipeline for six seasons of Valorant Champions Tour data
 (2021-2026, 10.6M rows). Raw CSVs go through contract-checked ingestion to a tested dbt
